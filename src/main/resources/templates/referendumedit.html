@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Referendum</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+
+        body {
+            background-color: #212529;
+            color: white;
+        }
+
+        .card {
+            background-color: #343a40;
+            border: none;
+        }
+
+        .form-control {
+            background-color: #495057;
+            color: white;
+            border: 1px solid #6c757d;
+        }
+
+        .form-control:focus {
+            background-color: #495057;
+            color: white;
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark text-white container mt-5">
+
+<h2>Edit Referendum</h2>
+<div class="alert alert-warning text-dark">
+    Warning: You are editing Referendum #<span th:text="${referendum.referendumId}"></span>.
+</div>
+
+<form action="/referendumedit" method="POST">
+    <input type="hidden" name="id" th:value="${referendum.referendumId}"/>
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" th:value="${referendum.title}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="3" required th:text="${referendum.text}"></textarea>
+    </div>
+
+    <div class="mb-3" th:each="opt, itemStat : ${referendum.options}">
+        <label th:text="'Option ' + ${itemStat.count}">Option</label>
+        <input type="hidden" name="optionIds" th:value="${opt.optId}"/>
+        <input type="text" name="optionTexts" class="form-control" th:value="${opt.optionText}" required>
+    </div>
+
+    <div class="d-grid gap-2 d-md-block">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+
+        <a href="/commission-panel" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+</body>
+</html>
